@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Chloride Western RV Park — Full hookups, dry camp & boondocking in Arizona's oldest mining town. Free Starlink WiFi. Owned by Mike & Lorrie.">
+<title>Chloride Western RV Park — Chloride, Arizona</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+
+:root {
+  --dark: #0e0905;
+  --dark2: #181008;
+  --dark3: #211508;
+  --sand: #c9a87c;
+  --terra: #b85c2a;
+  --rust: #8c3a1a;
+  --sky: #3d6e8a;
+  --sage: #6b8c6e;
+  --white: #f4ede0;
+  --dim: rgba(244,237,224,0.55);
+  --faint: rgba(244,237,224,0.2);
+  --border: rgba(201,168,124,0.18);
+}
+
+body {
+  background: var(--dark);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── NAV ─────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  height: 64px; padding: 0 5vw;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(14,9,5,0.88); backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+  color: var(--sand); text-decoration: none; letter-spacing: 0.03em;
+  line-height: 1.2;
+}
+.nav-logo small { display: block; font-size: 0.6rem; font-family: 'JetBrains Mono', monospace; color: var(--faint); letter-spacing: 0.2em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--sand); }
+.nav-cta { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--dark); background: var(--sand); padding: 0.5rem 1.3rem; border-radius: 2px; text-decoration: none; transition: opacity 0.2s; }
+.nav-cta:hover { opacity: 0.85; }
+@media (max-width: 760px) { .nav-links { display: none; } }
+
+/* ─── HERO ─────────────────────────────────────── */
+#hero {
+  position: relative; height: 100vh; min-height: 600px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 5vw 8vh;
+  overflow: hidden;
+}
+@media (max-width: 760px) { #hero { padding-bottom: calc(8vh + 80px); } }
+.hero-img {
+  position: absolute; inset: 0;
+  background-image: url('https://www.chloridewesternrvpark.com/index_html_files/402.webp');
+  background-size: cover; background-position: center 40%;
+}
+.hero-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(14,9,5,0.1) 0%,
+    rgba(14,9,5,0.2) 40%,
+    rgba(14,9,5,0.75) 75%,
+    rgba(14,9,5,0.97) 100%
+  );
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+.hero-tag {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem;
+  letter-spacing: 0.3em; text-transform: uppercase; color: var(--terra);
+  margin-bottom: 1.2rem;
+  opacity: 0; animation: fadeUp 0.7s 0.3s forwards;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif; font-weight: 600;
+  font-size: clamp(3.5rem, 8vw, 7.5rem); line-height: 0.95;
+  color: var(--white); margin-bottom: 1.5rem; letter-spacing: -0.01em;
+  opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+}
+.hero-title em { color: var(--sand); font-style: italic; }
+.hero-sub {
+  font-size: clamp(0.9rem, 1.3vw, 1rem); font-weight: 300;
+  color: var(--dim); max-width: 480px; line-height: 1.8;
+  margin-bottom: 2.5rem;
+  opacity: 0; animation: fadeUp 0.7s 0.75s forwards;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: fadeUp 0.7s 1s forwards;
+}
+.btn {
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  font-weight: 500; padding: 0.85rem 2rem; border-radius: 2px;
+  text-decoration: none; transition: opacity 0.2s, border-color 0.2s;
+}
+.btn-fill { background: var(--sand); color: var(--dark); }
+.btn-fill:hover { opacity: 0.85; }
+.btn-outline { border: 1px solid rgba(244,237,224,0.3); color: var(--dim); }
+.btn-outline:hover { border-color: var(--sand); color: var(--sand); }
+.hero-strip {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+  display: flex; border-top: 1px solid var(--border);
+  background: rgba(14,9,5,0.7); backdrop-filter: blur(12px);
+}
+.hero-strip-item {
+  flex: 1; padding: 1rem 1.5rem; border-right: 1px solid var(--border);
+  text-align: center;
+}
+.hero-strip-item:last-child { border-right: none; }
+.strip-num { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--white); line-height: 1; }
+.strip-label { font-size: 0.62rem; color: var(--faint); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.2rem; font-family: 'JetBrains Mono', monospace; }
+@media (max-width: 600px) { .hero-strip-item:nth-child(n+3) { display: none; } }
+
+/* ─── PHOTO STRIPS & LAYOUTS ───────────────────── */
+.photo-full {
+  width: 100%; height: 60vh; min-height: 380px;
+  object-fit: cover; display: block;
+}
+.photo-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  height: 55vh; min-height: 340px;
+}
+.photo-split img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-three {
+  display: grid; grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr; height: 60vh; min-height: 360px;
+}
+.photo-three img:first-child { grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-three img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 640px) { .photo-split { grid-template-columns: 1fr; height: auto; } .photo-split img { height: 50vw; } .photo-three { grid-template-columns: 1fr; height: auto; } .photo-three img { height: 50vw; } .photo-three img:first-child { grid-row: auto; } }
+
+/* ─── TEXT SECTIONS ─────────────────────────────── */
+.text-section { padding: 6rem 5vw; max-width: 1200px; margin: 0 auto; }
+.text-section.center { text-align: center; }
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--terra); margin-bottom: 1rem; }
+.headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; color: var(--white); margin-bottom: 1.25rem; }
+.headline em { color: var(--sand); font-style: italic; }
+.body-text { font-size: 0.95rem; font-weight: 300; color: var(--dim); line-height: 1.85; max-width: 580px; }
+.text-section.center .body-text { margin: 0 auto; }
+
+/* ─── AMENITY ROW ───────────────────────────────── */
+.amenity-row {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem;
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.75rem; padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border); border-radius: 100px;
+  color: var(--dim); background: var(--dark2);
+  white-space: nowrap;
+}
+.tag span { font-size: 0.9rem; }
+
+/* ─── RATES ─────────────────────────────────────── */
+.rates-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  border-radius: 8px; overflow: hidden; margin-top: 2.5rem;
+}
+.rate-block { background: var(--dark2); padding: 2.5rem; }
+.rate-block:first-child { border-right: 1px solid var(--border); }
+.rate-label { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); margin-bottom: 0.75rem; }
+.rate-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--white); margin-bottom: 1.5rem; }
+.rate-line { display: flex; justify-content: space-between; align-items: baseline; padding: 0.6rem 0; border-bottom: 1px solid rgba(244,237,224,0.06); }
+.rate-line:last-of-type { border-bottom: none; }
+.rate-period { font-size: 0.78rem; color: var(--dim); }
+.rate-price { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--white); }
+.rate-note { font-size: 0.72rem; color: var(--faint); margin-top: 1rem; line-height: 1.6; }
+@media (max-width: 540px) { .rates-row { grid-template-columns: 1fr; } .rate-block:first-child { border-right: none; border-bottom: 1px solid var(--border); } }
+
+/* ─── TOWN CARDS ────────────────────────────────── */
+.cards-section { padding: 4rem 5vw; }
+.cards-inner { max-width: 1200px; margin: 0 auto; }
+.cards-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+  margin-top: 3rem;
+}
+.card {
+  background: var(--dark2); padding: 1.75rem;
+  transition: background 0.25s;
+}
+.card:hover { background: var(--dark3); }
+.card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.card-title { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; color: var(--white); margin-bottom: 0.5rem; }
+.card-body { font-size: 0.78rem; color: var(--dim); line-height: 1.7; }
+.card-dist { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; color: var(--terra); letter-spacing: 0.1em; margin-top: 0.75rem; text-transform: uppercase; }
+
+/* ─── DESTINATIONS ──────────────────────────────── */
+.dest-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  max-width: 1200px; margin: 0 auto; padding: 6rem 5vw;
+}
+@media (max-width: 860px) { .dest-grid { grid-template-columns: 1fr; gap: 3rem; } }
+.dest-list { margin-top: 1.5rem; }
+.dest-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid rgba(244,237,224,0.06);
+}
+.dest-item:first-child { border-top: 1px solid rgba(244,237,224,0.06); }
+.dest-name { font-size: 0.9rem; color: var(--white); font-weight: 400; }
+.dest-km { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--sand); letter-spacing: 0.08em; }
+.map-wrap { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.map-wrap iframe { display: block; width: 100%; height: 320px; border: none; }
+
+/* ─── RESERVE ───────────────────────────────────── */
+#reserve { background: var(--dark2); }
+.reserve-inner {
+  max-width: 1200px; margin: 0 auto; padding: 6rem 5vw;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+}
+@media (max-width: 860px) { .reserve-inner { grid-template-columns: 1fr; gap: 3rem; } }
+.form-wrap { }
+.form-group { margin-bottom: 1.1rem; }
+label { display: block; font-size: 0.62rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.15em; text-transform: uppercase; color: var(--faint); margin-bottom: 0.4rem; }
+input, select, textarea {
+  width: 100%; background: var(--dark3); border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.8rem 1rem; color: var(--white);
+  font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none;
+  -webkit-appearance: none; appearance: none; transition: border-color 0.2s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--sand); }
+input::placeholder, textarea::placeholder { color: rgba(244,237,224,0.2); }
+select option { background: var(--dark3); }
+textarea { min-height: 90px; resize: vertical; }
+.form-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+@media (max-width: 480px) { .form-row2 { grid-template-columns: 1fr; } }
+.form-submit {
+  width: 100%; margin-top: 0.5rem; padding: 1rem;
+  background: var(--sand); color: var(--dark); border: none; border-radius: 4px;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.form-submit:hover { opacity: 0.85; }
+.form-hint { font-size: 0.7rem; color: var(--faint); text-align: center; margin-top: 0.75rem; line-height: 1.6; }
+.success-msg { display: none; text-align: center; padding: 3rem 1rem; }
+.success-msg h3 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--sand); margin-bottom: 0.75rem; }
+.success-msg p { font-size: 0.88rem; color: var(--dim); }
+.reserve-info { }
+.info-block { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(244,237,224,0.06); }
+.info-block:last-child { border-bottom: none; }
+.info-label { font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terra); margin-bottom: 0.4rem; }
+.info-val { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--white); }
+.info-sub { font-size: 0.8rem; color: var(--dim); line-height: 1.65; margin-top: 0.3rem; }
+
+/* ─── FOOTER ────────────────────────────────────── */
+footer {
+  background: var(--dark); border-top: 1px solid var(--border);
+  padding: 2.5rem 5vw;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-name { font-family: 'Cormorant Garamond', serif; font-size: 0.95rem; color: var(--sand); }
+.footer-links { display: flex; gap: 1.75rem; }
+.footer-links a { font-size: 0.7rem; color: var(--faint); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--sand); }
+.footer-copy { font-size: 0.62rem; color: rgba(244,237,224,0.15); font-family: 'JetBrains Mono', monospace; }
+
+/* ─── REVEAL ────────────────────────────────────── */
+.r { opacity: 0; transform: translateY(18px); transition: opacity 0.65s, transform 0.65s; }
+.r.on { opacity: 1; transform: none; }
+
+/* ─── ANIMATIONS ────────────────────────────────── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Chloride Western RV Park <small>Chloride, Arizona</small></a>
+  <div class="nav-links">
+    <a href="#park">The Park</a>
+    <a href="#town">Chloride</a>
+    <a href="#explore">Explore</a>
+    <a href="#reserve">Reserve</a>
+  </div>
+  <a class="nav-cta" href="#reserve">Reserve a Site</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-img"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Chloride, Arizona · Est. 1862 · 23 mi north of Kingman</div>
+    <h1 class="hero-title">The Desert<br>Doesn't Lie.<br><em>Neither Do We.</em></h1>
+    <p class="hero-sub">Clean sites. Free Starlink. Zero cell signal. Arizona's oldest living mining town right outside your door. Mike and Lorrie will make you feel like family.</p>
+    <div class="hero-btns">
+      <a class="btn btn-fill" href="#reserve">Reserve a Site</a>
+      <a class="btn btn-outline" href="#park">See the Park</a>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="hero-strip-item"><div class="strip-num">33</div><div class="strip-label">Sites</div></div>
+    <div class="hero-strip-item"><div class="strip-num">30</div><div class="strip-label">Yrs Local Owned</div></div>
+    <div class="hero-strip-item"><div class="strip-num">$45</div><div class="strip-label">Nightly hookup</div></div>
+    <div class="hero-strip-item"><div class="strip-num">$25</div><div class="strip-label">Dry camp</div></div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO BREAK ═══ -->
+<div class="photo-three">
+  <img src="https://www.chloridewesternrvpark.com/index_html_files/402.webp" alt="Desert road Southwest" loading="lazy">
+  <img src="https://www.chloridewesternrvpark.com/index_html_files/458.webp" alt="Starry night sky" loading="lazy">
+  <img src="https://www.chloridewesternrvpark.com/index_html_files/456.webp" alt="Desert rock formations" loading="lazy">
+</div>
+
+<!-- ═══ PARK ═══ -->
+<section id="park">
+  <div class="text-section">
+    <div class="eyebrow r">The Park</div>
+    <h2 class="headline r">Clean. Quiet.<br><em>Exactly that.</em></h2>
+    <p class="body-text r">33 sites nestled in a desert bowl surrounded by the Cerbat Mountains. Mostly long-termers who know a good thing when they find it. A handful of full-hookup and dry-camp spots kept open for travelers like you. Gravel roads, easy leveling, zero fuss.</p>
+    <div class="amenity-row r">
+      <div class="tag"><span>⚡</span> 30 &amp; 50 Amp</div>
+      <div class="tag"><span>💧</span> Water &amp; Sewer</div>
+      <div class="tag"><span>🛜</span> Free Starlink WiFi</div>
+      <div class="tag"><span>🚿</span> Free Hot Showers</div>
+      <div class="tag"><span>🐕</span> Off-Leash Dog Park</div>
+      <div class="tag"><span>🏠</span> Clubhouse</div>
+      <div class="tag"><span>👕</span> Laundry $1/load</div>
+      <div class="tag"><span>🎯</span> Horseshoes &amp; Bocce</div>
+      <div class="tag"><span>🚐</span> Pull-Through Sites</div>
+      <div class="tag"><span>🪣</span> Sanitary Dump</div>
+      <div class="tag"><span>🏕️</span> Tent &amp; Van Camping</div>
+      <div class="tag"><span>📡</span> WiFi Calling Enabled</div>
+    </div>
+    <div class="rates-row r">
+      <div class="rate-block">
+        <div class="rate-label">Full Hookup</div>
+        <div class="rate-name">Water · Sewer · Electric</div>
+        <div class="rate-line"><span class="rate-period">Nightly</span><span class="rate-price">$45</span></div>
+        <div class="rate-line"><span class="rate-period">Weekly</span><span class="rate-price">$225</span></div>
+        <div class="rate-note">30 or 50 amp. All utilities included. Pull-throughs available.</div>
+      </div>
+      <div class="rate-block">
+        <div class="rate-label">Dry Camp</div>
+        <div class="rate-name">Boondocking</div>
+        <div class="rate-line"><span class="rate-period">Nightly</span><span class="rate-price">$25</span></div>
+        <div class="rate-line"><span class="rate-period">Weekly</span><span class="rate-price">$125</span></div>
+        <div class="rate-note">RVs, vans, and tents. Free toilets &amp; showers still included.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO BREAK ═══ -->
+<div style="width:100%;height:55vh;min-height:320px;position:relative;overflow:hidden"><img src="https://www.chloridewesternrvpark.com/index_html_files/460.webp" style="width:100%;height:100%;object-fit:cover;display:block" alt="Rainbow over Chloride Arizona" loading="lazy"><div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 50%,rgba(14,9,5,0.6) 100%)"><svg viewBox="0 0 1440 400" preserveAspectRatio="none" style="position:absolute;bottom:0;left:0;width:100%;height:100%" xmlns="http://www.w3.org/2000/svg"><path d="M0 400 L0 280 Q80 240 160 260 Q240 280 280 240 Q320 200 380 220 Q420 235 460 210 Q500 185 540 200 Q580 215 620 190 Q660 165 700 180 Q740 195 780 170 Q820 145 880 165 Q940 185 980 160 Q1020 135 1080 155 Q1140 175 1180 150 Q1240 120 1300 145 Q1360 170 1440 140 L1440 400 Z" fill="#1a0f05"/><path d="M0 400 L0 320 Q100 300 200 310 Q280 318 320 295 Q360 272 420 285 Q480 298 520 275 Q580 248 640 262 Q700 276 740 255 Q800 230 860 245 Q920 260 960 240 Q1020 215 1080 230 Q1140 245 1200 225 Q1280 200 1360 218 L1440 210 L1440 400 Z" fill="#0e0905" opacity="0.6"/><rect x="680" y="155" width="8" height="60" fill="#3d6e8a" opacity="0.3"/><rect x="760" y="140" width="6" height="75" fill="#3d6e8a" opacity="0.25"/><path d="M100 310 Q105 285 110 310 L115 310 Q118 275 121 310 Z" fill="#2d4a1e" opacity="0.6"/><path d="M300 295 Q306 265 312 295 L318 295 Q322 258 326 295 Z" fill="#2d4a1e" opacity="0.5"/></div></div>
+
+<!-- ═══ WIFI NOTE ═══ -->
+<section style="background:var(--dark2)">
+  <div class="text-section center">
+    <div class="eyebrow r">A Heads Up</div>
+    <h2 class="headline r">No cell signal.<br><em>That's the point.</em></h2>
+    <p class="body-text r">Chloride sits in a natural bowl in the Cerbat Mountains — cell service is essentially zero from any carrier. That's not a bug. Step up the road and you're back online. Inside the park, our free Starlink internet supports WiFi calling on most phones. Dry camp WiFi expansion coming soon.</p>
+  </div>
+</section>
+
+<!-- ═══ PHOTO BREAK ═══ -->
+<div class="photo-split">
+  <img src="https://www.chloridewesternrvpark.com/index_html_files/471.webp" alt="Chloride Western RV Park sign" loading="lazy">
+  <img src="https://www.chloridewesternrvpark.com/index_html_files/455.webp" alt="Desert rock formations" loading="lazy">
+</div>
+
+
+
+<!-- ═══ TOWN ═══ -->
+<section id="town" style="background:var(--dark2)">
+  <div class="cards-inner" style="padding-top:6rem">
+    <div class="eyebrow r">Chloride, Arizona</div>
+    <h2 class="headline r">Arizona's oldest<br><em>living mining town.</em></h2>
+    <p class="body-text r">Founded 1862. Population ~350. No chain restaurants. No tourist traps. Absolute character.</p>
+  </div>
+  <div class="cards-section" style="padding-top:0">
+    <div class="cards-inner">
+      <div class="cards-grid r">
+        <div class="card">
+          <div class="card-icon">🎨</div>
+          <div class="card-title">Roy Purcell Murals</div>
+          <div class="card-body">2,000 sq ft painted on boulders in the hills. Made in 1966 by an artist who stopped his MFA to work the mines. Ancient Hualapai petroglyphs nearby.</div>
+          <div class="card-dist">1.5 mi · Must See</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🤠</div>
+          <div class="card-title">Cyanide Springs Gunfights</div>
+          <div class="card-body">Wild West reenactments most Saturdays at noon. Jim Fritz Museum on site. Completely unironic. Completely great.</div>
+          <div class="card-dist">Saturdays · Noon</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⛏️</div>
+          <div class="card-title">70+ Mines</div>
+          <div class="card-body">Silver. Gold. Lead. Zinc. Turquoise. The railway ran 1899–1935. Arizona's oldest continuously operating post office is still here.</div>
+          <div class="card-dist">Living History</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌵</div>
+          <div class="card-title">Desert Trails</div>
+          <div class="card-body">Hiking, ATVs, Jeeps, and horses into the Cerbat Mountains. Wildlife, high desert views, and the kind of silence you drove here to find.</div>
+          <div class="card-dist">Out Your Door</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌟</div>
+          <div class="card-title">Stargazing</div>
+          <div class="card-body">No light pollution. No cell towers. The Milky Way shows up here in force. If you've been chasing dark skies — this is it.</div>
+          <div class="card-dist">Every Night</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛒</div>
+          <div class="card-title">Mineshaft Market</div>
+          <div class="card-body">30 seconds from the park. Basic supplies, souvenirs, and a Visitors Center. When you need something, it's right there.</div>
+          <div class="card-dist">30 sec walk</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🍽️</div>
+          <div class="card-title">Yesterday's Restaurant</div>
+          <div class="card-body">Hot meal in town when you don't feel like cooking. Small, local, and exactly what dinner in a living ghost town should be.</div>
+          <div class="card-dist">In Town</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🪩</div>
+          <div class="card-title">Old Miner's Day</div>
+          <div class="card-body">Annual festival — last Saturday of June. The whole town turns out. If you're passing through in June, plan around it.</div>
+          <div class="card-dist">Late June · Annual</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO BREAK ═══ -->
+<div style="width:100%;height:50vh;min-height:280px;position:relative;overflow:hidden"><img src="https://www.chloridewesternrvpark.com/index_html_files/459.webp" style="width:100%;height:100%;object-fit:cover;display:block" alt="Arizona desert sunset" loading="lazy"><div style="position:absolute;inset:0;background:rgba(14,9,5,0.35);display:flex;align-items:center;justify-content:center"><div style="text-align:center;padding:2rem"><div style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,3.2rem);color:#f4ede0;line-height:1.1;letter-spacing:0.02em;text-shadow:0 2px 20px rgba(0,0,0,0.6)">&ldquo;Quiet in the morning.<br><em style='color:#c9a87c'>Stars at night.</em><br>That&rsquo;s the deal.&rdquo;</div><div style="font-family:'JetBrains Mono',monospace;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(196,98,45,0.9);margin-top:1.25rem">&mdash; Mike &amp; Lorrie, Owners</div></div></div></div>
+
+<!-- ═══ EXPLORE ═══ -->
+<section id="explore" style="background:var(--dark)">
+  <div class="dest-grid">
+    <div>
+      <div class="eyebrow r">Home Base</div>
+      <h2 class="headline r">Sleep here.<br><em>Go everywhere.</em></h2>
+      <p class="body-text r">Chloride sits at the crossroads of the Southwest's greatest hits. Use the park as your anchor — come back to the quiet each night.</p>
+      <div class="dest-list r">
+        <div class="dest-item"><span class="dest-name">Kingman, AZ</span><span class="dest-km">23 mi · 30 min</span></div>
+        <div class="dest-item"><span class="dest-name">Laughlin, NV</span><span class="dest-km">~50 mi · 50 min</span></div>
+        <div class="dest-item"><span class="dest-name">Lake Havasu City</span><span class="dest-km">~65 mi · 1 hr</span></div>
+        <div class="dest-item"><span class="dest-name">Hoover Dam</span><span class="dest-km">~75 mi · 1.25 hrs</span></div>
+        <div class="dest-item"><span class="dest-name">Las Vegas, NV</span><span class="dest-km">~100 mi · 1.5 hrs</span></div>
+        <div class="dest-item"><span class="dest-name">Grand Canyon South Rim</span><span class="dest-km">~135 mi · 2.5 hrs</span></div>
+      </div>
+    </div>
+    <div class="r">
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3258.8!2d-114.2055023!3d35.4140877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80ce7e57af9f80c3%3A0x708c8276a3a2ce9f!2sChloride%20Western%20R.V.%20Park!5e0!3m2!1sen!2sus!4v1712900000000!5m2!1sen!2sus" loading="lazy" title="Chloride Western RV Park"></iframe>
+      </div>
+      <p style="font-size:0.75rem;color:var(--faint);margin-top:0.85rem;font-family:'JetBrains Mono',monospace;line-height:1.7">📍 Chloride, AZ 86431<br>I-40 → US-93 north from Kingman → AZ-125 into Chloride</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHOTO BREAK ═══ -->
+<div class="photo-split">
+  <img src="https://www.chloridewesternrvpark.com/index_html_files/462.webp" alt="Desert highway Southwest" loading="lazy">
+  <img src="https://www.chloridewesternrvpark.com/index_html_files/469.webp" alt="Desert rock formations" loading="lazy">
+</div>
+
+<!-- ═══ RESERVE ═══ -->
+<section id="reserve">
+  <div class="reserve-inner">
+    <div class="reserve-info">
+      <div class="eyebrow r">Reserve a Site</div>
+      <h2 class="headline r">Ready to<br><em>roll in?</em></h2>
+      <p class="body-text r" style="margin-bottom:2.5rem">Short-term spots are limited — most sites are long-term. Send us your details and Mike or Lorrie will confirm availability, usually within 24 hours.</p>
+      <div class="r">
+        <div class="info-block">
+          <div class="info-label">Owners</div>
+          <div class="info-val">Mike &amp; Lorrie</div>
+          <div class="info-sub">Mike &amp; Lorrie took over 5 years ago and have been upgrading the park ever since. They'll know your name before you unhitch.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Email</div>
+          <div class="info-val" style="font-size:1rem">chloridewesternrvpark@gmail.com</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Address</div>
+          <div class="info-val" style="font-size:1rem">Chloride, AZ 86431</div>
+          <div class="info-sub">23 miles north of Kingman. Exit I-40, head north on US-93, then AZ-125 into Chloride.</div>
+        </div>
+        <div class="info-block">
+          <div class="info-label">Note</div>
+          <div class="info-sub">No cell in the park — Starlink WiFi available for WiFi calling. Always confirm before heading out.</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-wrap r">
+      <form id="res-form" action="https://formspree.io/f/chloridewesternrvpark" method="POST">
+        <div class="form-row2">
+          <div class="form-group"><label>First Name</label><input type="text" name="first_name" placeholder="Jane" required></div>
+          <div class="form-group"><label>Last Name</label><input type="text" name="last_name" placeholder="Smith" required></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="jane@email.com" required></div>
+        <div class="form-group"><label>Phone (optional)</label><input type="tel" name="phone" placeholder="(555) 000-0000"></div>
+        <div class="form-row2">
+          <div class="form-group"><label>Arrival</label><input type="date" name="arrival" required></div>
+          <div class="form-group"><label>Departure</label><input type="date" name="departure" required></div>
+        </div>
+        <div class="form-row2">
+          <div class="form-group">
+            <label>Site Type</label>
+            <select name="site_type" required>
+              <option value="" disabled selected>Select...</option>
+              <option>Full Hookup</option>
+              <option>Dry Camp / Boondocking</option>
+              <option>Either</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Rig Type</label>
+            <select name="rig_type">
+              <option value="" disabled selected>Select...</option>
+              <option>Motorhome / Class A/B/C</option>
+              <option>Fifth Wheel</option>
+              <option>Travel Trailer</option>
+              <option>Van / Camper Van</option>
+              <option>Tent</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row2">
+          <div class="form-group"><label>Rig Length</label><input type="text" name="rig_length" placeholder="e.g. 32 ft"></div>
+          <div class="form-group">
+            <label>Pets?</label>
+            <select name="pets">
+              <option value="no">No pets</option>
+              <option>Yes — dogs</option>
+              <option>Yes — other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Notes / Questions</label><textarea name="message" placeholder="Anything else we should know..."></textarea></div>
+        <button type="submit" class="form-submit">Send Reservation Request</button>
+        <p class="form-hint">Goes directly to Mike and Lorrie. They'll reply by email within 24 hours.</p>
+      </form>
+      <div class="success-msg" id="success-msg">
+        <h3>You're on the way.</h3>
+        <p>Mike and Lorrie will be in touch within 24 hours to confirm your spot.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Chloride Western RV Park</div>
+  <div class="footer-links">
+    <a href="#park">The Park</a>
+    <a href="#town">Chloride</a>
+    <a href="#reserve">Reserve</a>
+    <a href="https://www.facebook.com/profile.php?id=100095147436954" target="_blank" rel="noopener">Facebook</a>
+  </div>
+  <div class="footer-copy">© 2026 · Chloride Western RV Park · Chloride, AZ 86431</div>
+</footer>
+
+<script>
+// SCROLL REVEAL
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }});
+}, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+// NAV ACTIVE
+const navAs = document.querySelectorAll('.nav-links a');
+const sects = ['park','town','explore','reserve'].map(id => document.getElementById(id)).filter(Boolean);
+new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navAs.forEach(a => a.style.color = '');
+      const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (a) a.style.color = 'var(--sand)';
+    }
+  });
+}, { threshold: 0.3 }).observe && sects.forEach(s => {
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navAs.forEach(a => a.style.color = '');
+        const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+        if (a) a.style.color = 'var(--sand)';
+      }
+    });
+  }, { threshold: 0.3 }).observe(s);
+});
+navAs.forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
+
+// FORM
+const form = document.getElementById('res-form');
+const succ = document.getElementById('success-msg');
+if (form) {
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('.form-submit');
+    btn.textContent = 'Sending...'; btn.disabled = true;
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }});
+      if (res.ok) { form.style.display = 'none'; succ.style.display = 'block'; }
+      else { btn.textContent = 'Something went wrong — try again'; btn.disabled = false; }
+    } catch { btn.textContent = 'Something went wrong — try again'; btn.disabled = false; }
+  });
+}
+</script>
+</body>
+</html>
